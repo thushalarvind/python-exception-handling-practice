@@ -2,16 +2,16 @@
 # Error Explained: Exception chaining keeps the original exception available as the cause of a clearer error.
 # Example Input: age_text = "many"
 
-try:
-    def parse_age(age_text):
-        try:
-            return int(age_text)
-        except ValueError as original_error:
-            raise ValueError("Age must contain digits.") from original_error
+def parse_age(age_text):
+    try:
+        return int(age_text)
+    except ValueError as original_error:
+        raise ValueError("Age must contain digits.") from original_error
 
-    age_text = "many"
+age_text = "many"
+
+try:
     result = parse_age(age_text)
-    print("Result:", result)
 
 except ValueError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -20,6 +20,7 @@ except ValueError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

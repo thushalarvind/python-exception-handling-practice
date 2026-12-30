@@ -2,11 +2,11 @@
 # Error Explained: IndentationError happens when a code block is not indented where Python expects it.
 # Example Input: source = "def greet():\nprint('Hello')"
 
+source = "def greet():\nprint('Hello')"
+
 try:
-    source = "def greet():\nprint('Hello')"
     compile(source, "<practice>", "exec")
     result = "Corrected code is valid."
-    print("Result:", result)
 
 except IndentationError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -16,6 +16,7 @@ except IndentationError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

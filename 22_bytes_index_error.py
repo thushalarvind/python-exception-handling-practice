@@ -2,11 +2,11 @@
 # Error Explained: IndexError happens when the requested byte position is outside the bytes value.
 # Example Input: message = b"CAT", position = 3
 
+message = b"CAT"
+position = 3
+
 try:
-    message = b"CAT"
-    position = 3
     result = message[position]
-    print("Result:", result)
 
 except IndexError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except IndexError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

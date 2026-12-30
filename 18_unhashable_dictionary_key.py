@@ -2,10 +2,10 @@
 # Error Explained: TypeError happens because lists are mutable and cannot be dictionary keys.
 # Example Input: scores = {"Math": 90}
 
+scores = {"Math": 90}
+
 try:
-    scores = {"Math": 90}
     result = scores[["Math"]]
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

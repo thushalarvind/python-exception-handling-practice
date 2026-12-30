@@ -2,10 +2,10 @@
 # Error Explained: ValueError happens because each byte must be between 0 and 255.
 # Example Input: code_points = [72, 300]
 
+code_points = [72, 300]
+
 try:
-    code_points = [72, 300]
     result = bytes(code_points)
-    print("Result:", result)
 
 except ValueError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except ValueError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

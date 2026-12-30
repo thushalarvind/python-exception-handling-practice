@@ -2,10 +2,10 @@
 # Error Explained: TypeError happens because len() expects a sized collection, not an integer.
 # Example Input: employee_id = 12345
 
+employee_id = 12345
+
 try:
-    employee_id = 12345
     result = len(employee_id)
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

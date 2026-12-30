@@ -2,11 +2,11 @@
 # Error Explained: OverflowError happens when an exponential result is too large to represent.
 # Example Input: growth_rate = 1000
 
+import math
+growth_rate = 1000
+
 try:
-    import math
-    growth_rate = 1000
     result = math.exp(growth_rate)
-    print("Result:", result)
 
 except OverflowError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except OverflowError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

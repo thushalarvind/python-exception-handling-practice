@@ -2,12 +2,12 @@
 # Error Explained: TypeError happens because a memory view over bytes expects an integer byte value.
 # Example Input: buffer = bytearray(b"CAT"), new_letter = "D"
 
+buffer = bytearray(b"CAT")
+view = memoryview(buffer)
+new_letter = "D"
+
 try:
-    buffer = bytearray(b"CAT")
-    view = memoryview(buffer)
-    new_letter = "D"
     result = view[0] = new_letter
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -16,6 +16,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

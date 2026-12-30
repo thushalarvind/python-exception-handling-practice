@@ -2,23 +2,24 @@
 # Error Explained: StopIteration happens when next() is called after an iterator has no values.
 # Example Input: ticket_queue = []
 
-try:
-    ticket_queue = []
-    result = next(iter(ticket_queue))
-    print("Result:", result)
+ticket_queue = []
 
-except StopIteration as error:
-    print(f"Error: {type(error).__name__}: {error}")
+try:
+    result = next(iter(ticket_queue))
+
+except StopIteration:
+    print("Error: StopIteration: The queue is empty.")
     result = next(iter(ticket_queue), "No tickets")
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:
     print("Program execution completed.")
 
 # Expected Output:
-# Error: StopIteration:
+# Error: StopIteration: The queue is empty.
 # Corrected result: No tickets
 # Program execution completed.

@@ -2,15 +2,15 @@
 # Error Explained: PermissionError happens when a user or process is not allowed to perform an operation.
 # Example Input: user_role = "viewer"
 
-try:
-    def save_report(role):
-        if role != "editor":
-            raise PermissionError("Only an editor can save this report.")
-        return "Report saved"
+def save_report(role):
+    if role != "editor":
+        raise PermissionError("Only an editor can save this report.")
+    return "Report saved"
 
-    user_role = "viewer"
+user_role = "viewer"
+
+try:
     result = save_report(user_role)
-    print("Result:", result)
 
 except PermissionError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -18,6 +18,7 @@ except PermissionError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

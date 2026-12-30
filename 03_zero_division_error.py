@@ -2,11 +2,11 @@
 # Error Explained: ZeroDivisionError happens when a number is divided by zero.
 # Example Input: total_cost = 120, item_count = 0
 
+total_cost = 120
+item_count = 0
+
 try:
-    total_cost = 120
-    item_count = 0
     result = total_cost / item_count
-    print("Result:", result)
 
 except ZeroDivisionError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -15,6 +15,7 @@ except ZeroDivisionError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

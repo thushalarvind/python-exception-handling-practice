@@ -2,10 +2,10 @@
 # Error Explained: NameError happens when Python cannot find the requested variable.
 # Example Input: total_marks = 96
 
+total_marks = 96
+
 try:
-    total_marks = 96
     result = total_makrs
-    print("Result:", result)
 
 except NameError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except NameError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

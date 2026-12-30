@@ -2,10 +2,10 @@
 # Error Explained: UnicodeDecodeError happens when bytes cannot be decoded with the selected encoding.
 # Example Input: name_bytes = b'\xff'
 
+name_bytes = b'\xff'
+
 try:
-    name_bytes = b'\xff'
     result = name_bytes.decode("utf-8")
-    print("Result:", result)
 
 except UnicodeDecodeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except UnicodeDecodeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

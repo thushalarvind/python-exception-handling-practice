@@ -2,11 +2,11 @@
 # Error Explained: IndexError happens when a list position is outside the available range.
 # Example Input: students = ["Asha", "Bala", "Chen"]; wanted_index = 4
 
+students = ["Asha", "Bala", "Chen"]
+wanted_index = 4
+
 try:
-    students = ["Asha", "Bala", "Chen"]
-    wanted_index = 4
     result = students[wanted_index]
-    print("Result:", result)
 
 except IndexError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except IndexError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

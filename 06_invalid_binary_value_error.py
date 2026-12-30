@@ -2,10 +2,10 @@
 # Error Explained: ValueError happens when the text contains a digit that is not valid in base 2.
 # Example Input: binary_text = "102"
 
+binary_text = "102"
+
 try:
-    binary_text = "102"
     result = int(binary_text, 2)
-    print("Result:", result)
 
 except ValueError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except ValueError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

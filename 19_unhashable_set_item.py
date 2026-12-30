@@ -2,11 +2,11 @@
 # Error Explained: TypeError happens because a list is mutable and cannot be stored in a set.
 # Example Input: course_codes = {"CS101"}, new_code = ["CS102"]
 
+course_codes = {"CS101"}
+new_code = ["CS102"]
+
 try:
-    course_codes = {"CS101"}
-    new_code = ["CS102"]
     result = course_codes.add(new_code)
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -15,6 +15,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

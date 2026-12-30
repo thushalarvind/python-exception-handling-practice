@@ -1,6 +1,17 @@
-# Python Exception Handling Practice
+# Python and backend exception handling
 
-This repository contains **50 standalone Python practice programs**. Each example uses a short, consistent classroom format: business purpose, error explanation, example input, one failing operation, a specific `except` block, a correction, and `else` / `finally` messages.
+100 standalone practice programs in two sets of 50.
+
+| Section | Start here | What to practise |
+| --- | --- | --- |
+| Python | [Age conversion](01_integer_value_error.py) | Values, collections, functions, files and parsing |
+| Backend | [Customer lookup](backend/01_customer_not_found_404.py) | HTTP responses, authentication, external services and database errors |
+
+Each example starts with the input. Follow the risky operation in `try`, the matching error in `except`, the successful result in `else` and the final step in `finally`.
+
+Try [division](03_zero_division_error.py) with `item_count = 0`, then change it to `3`. The second run should print `40.0`. Watch which lines run both times.
+
+The first 50 use the Python standard library. The [backend setup guide](backend/README.md) explains how to install Requests and SQLAlchemy for the second set. These scripts simulate backend scenarios and print HTTP status codes. They run without a web server.
 
 ## Run one example
 

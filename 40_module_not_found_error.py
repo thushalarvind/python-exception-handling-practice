@@ -2,11 +2,11 @@
 # Error Explained: ModuleNotFoundError happens when Python cannot locate the requested module.
 # Example Input: module_name = "school_reports_missing"
 
+import importlib
+module_name = "school_reports_missing"
+
 try:
-    import importlib
-    module_name = "school_reports_missing"
     result = importlib.import_module(module_name)
-    print("Result:", result)
 
 except ModuleNotFoundError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except ModuleNotFoundError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

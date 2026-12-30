@@ -2,11 +2,11 @@
 # Error Explained: TypeError happens because Python cannot add a string and an integer as numbers.
 # Example Input: stock_text = "10", new_items = 5
 
+stock_text = "10"
+new_items = 5
+
 try:
-    stock_text = "10"
-    new_items = 5
     result = stock_text + new_items
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

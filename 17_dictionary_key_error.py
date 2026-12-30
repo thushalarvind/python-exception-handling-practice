@@ -2,10 +2,10 @@
 # Error Explained: KeyError happens when a dictionary is indexed with a key that is not present.
 # Example Input: student = {"name": "Leela", "age": 19}
 
+student = {"name": "Leela", "age": 19}
+
 try:
-    student = {"name": "Leela", "age": 19}
     result = student["department"]
-    print("Result:", result)
 
 except KeyError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except KeyError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

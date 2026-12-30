@@ -2,11 +2,11 @@
 # Error Explained: re.error happens when a regular expression pattern is malformed.
 # Example Input: pattern_text = "["
 
+import re
+pattern_text = "["
+
 try:
-    import re
-    pattern_text = "["
     result = re.compile(pattern_text)
-    print("Result:", result)
 
 except re.error as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except re.error as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

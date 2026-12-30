@@ -2,11 +2,11 @@
 # Error Explained: AttributeError happens because tuples do not provide an append() method.
 # Example Input: employees = ("Rahul", "Priya", "Amit"), new_employee = "Sneha"
 
+employees = ("Rahul", "Priya", "Amit")
+new_employee = "Sneha"
+
 try:
-    employees = ("Rahul", "Priya", "Amit")
-    new_employee = "Sneha"
     result = employees.append(new_employee)
-    print("Result:", result)
 
 except AttributeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -15,6 +15,7 @@ except AttributeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

@@ -2,11 +2,11 @@
 # Error Explained: TypeError happens because the in operator needs a collection on its right side.
 # Example Input: course_code = "CS101", enrolled = 3
 
+course_code = "CS101"
+enrolled = 3
+
 try:
-    course_code = "CS101"
-    enrolled = 3
     result = course_code in enrolled
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -15,6 +15,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

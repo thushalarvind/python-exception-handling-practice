@@ -2,10 +2,10 @@
 # Error Explained: TypeError happens because sets do not support numeric indexes.
 # Example Input: departments = {"Sales", "Accounts", "Support"}
 
+departments = {"Sales", "Accounts", "Support"}
+
 try:
-    departments = {"Sales", "Accounts", "Support"}
     result = departments[0]
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

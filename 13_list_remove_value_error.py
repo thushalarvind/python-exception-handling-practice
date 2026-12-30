@@ -2,11 +2,11 @@
 # Error Explained: ValueError happens when list.remove() cannot find the requested value.
 # Example Input: attendees = ["Ravi", "Mina"], absent_name = "Kavi"
 
+attendees = ["Ravi", "Mina"]
+absent_name = "Kavi"
+
 try:
-    attendees = ["Ravi", "Mina"]
-    absent_name = "Kavi"
     result = attendees.remove(absent_name)
-    print("Result:", result)
 
 except ValueError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -15,6 +15,7 @@ except ValueError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

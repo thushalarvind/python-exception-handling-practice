@@ -2,15 +2,14 @@
 # Error Explained: AssertionError happens when the condition in assert is false.
 # Example Input: marks = 120
 
+marks = 120
+
+def validate_marks(value):
+    assert 0 <= value <= 100, "Marks must be from 0 to 100"
+    return value
+
 try:
-    marks = 120
-
-    def validate_marks(value):
-        assert 0 <= value <= 100, "Marks must be from 0 to 100"
-        return value
-
     result = validate_marks(marks)
-    print("Result:", result)
 
 except AssertionError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -19,6 +18,7 @@ except AssertionError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

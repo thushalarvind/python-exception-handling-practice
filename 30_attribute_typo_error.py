@@ -2,10 +2,10 @@
 # Error Explained: AttributeError happens because the requested method name does not exist.
 # Example Input: student_name = "Anu"
 
+student_name = "Anu"
+
 try:
-    student_name = "Anu"
     result = student_name.uppercase()
-    print("Result:", result)
 
 except AttributeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except AttributeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

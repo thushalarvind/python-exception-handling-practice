@@ -2,11 +2,11 @@
 # Error Explained: TypeError happens because subtraction requires numeric values.
 # Example Input: price_text = "100", discount = 20
 
+price_text = "100"
+discount = 20
+
 try:
-    price_text = "100"
-    discount = 20
     result = price_text - discount
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

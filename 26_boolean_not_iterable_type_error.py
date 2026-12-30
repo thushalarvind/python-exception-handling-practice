@@ -2,10 +2,10 @@
 # Error Explained: TypeError happens because True or False is one value, not a collection.
 # Example Input: permissions = True
 
+permissions = True
+
 try:
-    permissions = True
     result = list(permissions)
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

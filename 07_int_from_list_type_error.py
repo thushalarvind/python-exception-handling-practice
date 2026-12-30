@@ -2,10 +2,10 @@
 # Error Explained: TypeError happens because int() does not convert a list directly.
 # Example Input: student_ids = ["204"]
 
+student_ids = ["204"]
+
 try:
-    student_ids = ["204"]
     result = int(student_ids)
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

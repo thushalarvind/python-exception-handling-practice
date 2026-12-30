@@ -2,13 +2,13 @@
 # Error Explained: RecursionError happens when a function keeps calling itself without reaching a stopping condition.
 # Example Input: start = 3
 
-try:
-    def count_down(number):
-        return count_down(number - 1)
+def count_down(number):
+    return count_down(number - 1)
 
-    start = 3
+start = 3
+
+try:
     result = count_down(start)
-    print("Result:", result)
 
 except RecursionError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -20,6 +20,7 @@ except RecursionError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

@@ -2,11 +2,11 @@
 # Error Explained: ValueError happens when the date text is not a real calendar date.
 # Example Input: date_text = "2026-02-30"
 
+from datetime import date
+date_text = "2026-02-30"
+
 try:
-    from datetime import date
-    date_text = "2026-02-30"
     result = date.fromisoformat(date_text)
-    print("Result:", result)
 
 except ValueError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except ValueError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

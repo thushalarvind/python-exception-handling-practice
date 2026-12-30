@@ -2,10 +2,10 @@
 # Error Explained: UnicodeEncodeError happens when the chosen encoding cannot represent a character.
 # Example Input: student_name = chr(233)
 
+student_name = chr(233)
+
 try:
-    student_name = chr(233)
     result = student_name.encode("ascii")
-    print("Result:", result)
 
 except UnicodeEncodeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except UnicodeEncodeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

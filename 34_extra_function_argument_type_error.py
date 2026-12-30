@@ -2,13 +2,13 @@
 # Error Explained: TypeError happens when a function receives more arguments than it accepts.
 # Example Input: student_name = "Meera"
 
-try:
-    def certificate_name(name):
-        return name.title()
+def certificate_name(name):
+    return name.title()
 
-    student_name = "Meera"
+student_name = "Meera"
+
+try:
     result = certificate_name(student_name, "Science", 2026)
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -16,6 +16,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

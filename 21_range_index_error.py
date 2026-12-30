@@ -2,11 +2,11 @@
 # Error Explained: IndexError happens when the requested range position does not exist.
 # Example Input: work_days = range(5), position = 5
 
+work_days = range(5)
+position = 5
+
 try:
-    work_days = range(5)
-    position = 5
     result = work_days[position]
-    print("Result:", result)
 
 except IndexError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except IndexError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

@@ -2,15 +2,15 @@
 # Error Explained: UnboundLocalError happens when a function reads a local variable before assigning it.
 # Example Input: current_status = "pending"
 
-try:
-    current_status = "pending"
+current_status = "pending"
 
-    def next_status():
-        if current_status == "pending":
-            current_status = "approved"
-        return current_status
+def next_status():
+    if current_status == "pending":
+        current_status = "approved"
+    return current_status
+
+try:
     result = next_status()
-    print("Result:", result)
 
 except UnboundLocalError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -22,6 +22,7 @@ except UnboundLocalError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

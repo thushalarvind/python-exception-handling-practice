@@ -2,11 +2,11 @@
 # Error Explained: JSONDecodeError happens when the text is not valid JSON.
 # Example Input: json_text = "{name: Maya}"
 
+import json
+json_text = "{name: Maya}"
+
 try:
-    import json
-    json_text = "{name: Maya}"
     result = json.loads(json_text)
-    print("Result:", result)
 
 except json.JSONDecodeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -14,6 +14,7 @@ except json.JSONDecodeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

@@ -2,14 +2,14 @@
 # Error Explained: TypeError happens when a function call leaves out a required parameter.
 # Example Input: price = 500, delivery_fee = 40
 
-try:
-    def order_total(price, delivery_fee):
-        return price + delivery_fee
+def order_total(price, delivery_fee):
+    return price + delivery_fee
 
-    price = 500
-    delivery_fee = 40
+price = 500
+delivery_fee = 40
+
+try:
     result = order_total(price)
-    print("Result:", result)
 
 except TypeError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -17,6 +17,7 @@ except TypeError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:

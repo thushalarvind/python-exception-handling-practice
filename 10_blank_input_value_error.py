@@ -2,10 +2,10 @@
 # Error Explained: ValueError happens because an empty string does not contain an integer.
 # Example Input: age_text = ""
 
+age_text = ""
+
 try:
-    age_text = ""
     result = int(age_text)
-    print("Result:", result)
 
 except ValueError as error:
     print(f"Error: {type(error).__name__}: {error}")
@@ -13,6 +13,7 @@ except ValueError as error:
     print("Corrected result:", result)
 
 else:
+    print("Result:", result)
     print("Operation completed without an error.")
 
 finally:
