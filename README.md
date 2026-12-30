@@ -1,6 +1,6 @@
 # Python Exception Handling Practice
 
-This repository contains **50 standalone Python practice programs**. Each file is structured as a small learning session with a program title, learning objective, named function, example input, specific exception handling, correction, and completion messages.
+This repository contains **50 standalone Python practice programs**. Each example uses a short, consistent classroom format: business purpose, error explanation, example input, one failing operation, a specific `except` block, a correction, and `else` / `finally` messages.
 
 ## Run one example
 
@@ -33,7 +33,7 @@ The examples use Python's standard library. No extra packages are required.
 - `11_list_index_error.py`
 - `12_float_list_index_type_error.py`
 - `13_list_remove_value_error.py`
-- `14_tuple_assignment_type_error.py`
+- `14_tuple_append_attribute_error.py`
 - `15_tuple_unpack_value_error.py`
 - `16_string_assignment_type_error.py`
 - `17_dictionary_key_error.py`

@@ -1,31 +1,28 @@
 """
-Program: blank input value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Handling a blank age entry
+Business purpose: Convert a form field into an employee age.
+Error explained: ValueError happens because an empty string does not contain an integer.
+Example input: age_text = ""
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_blank_input_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: blank input value error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Handling a blank age entry")
+
     try:
-        text = "   "
-        try:
-            if not text.strip():
-                raise ValueError("Input cannot be blank.")
-            int(text)
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", int("18"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        age_text = ""
+        result = int(age_text)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens because an empty string does not contain an integer.")
+        result = int("18")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

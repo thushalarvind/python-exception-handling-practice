@@ -1,29 +1,28 @@
 """
-Program: unhashable dictionary key
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Using a list as a dictionary key
+Business purpose: Look up a subject score by its subject name.
+Error explained: TypeError happens because lists are mutable and cannot be dictionary keys.
+Example input: scores = {"Math": 90}
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_unhashable_dictionary_key() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: unhashable dictionary key')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Using a list as a dictionary key")
+
     try:
-        try:
-            {[1, 2]: 90}
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        scores = {(1, 2): 90}
-        print("Fix:", scores[(1, 2)])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        scores = {"Math": 90}
+        result = scores[["Math"]]
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because lists are mutable and cannot be dictionary keys.")
+        result = scores["Math"]
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

@@ -1,34 +1,34 @@
 """
-Program: file not found error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Opening a missing report file
+Business purpose: Read a report and create a replacement when the file is missing.
+Error explained: FileNotFoundError happens when a requested path does not point to a file.
+Example input: path = "missing_report.txt"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_file_not_found_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: file not found error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Opening a missing report file")
+
     try:
         from pathlib import Path
         from tempfile import TemporaryDirectory
 
-        with TemporaryDirectory() as folder:
-            path = Path(folder) / "missing.txt"
-            try:
-                path.read_text(encoding="utf-8")
-            except FileNotFoundError:
-                print("Error: requested file was not found.")
-                path.write_text("practice file", encoding="utf-8")
-            print("Fix:", path.read_text(encoding="utf-8"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        temporary_folder = TemporaryDirectory()
+        report_path = Path(temporary_folder.name) / "missing_report.txt"
+        result = report_path.read_text(encoding="utf-8")
+        print("Result:", result)
+
+    except FileNotFoundError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: FileNotFoundError happens when a requested path does not point to a file.")
+        report_path.write_text("Practice report", encoding="utf-8")
+        result = report_path.read_text(encoding="utf-8")
+        temporary_folder.cleanup()
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

@@ -1,29 +1,28 @@
 """
-Program: dictionary key error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Looking up a missing dictionary key
+Business purpose: Find a student's department in a student record.
+Error explained: KeyError happens when a dictionary is indexed with a key that is not present.
+Example input: student = {"name": "Leela", "age": 19}
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_dictionary_key_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: dictionary key error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Looking up a missing dictionary key")
+
     try:
-        student = {"name": "Meena"}
-        try:
-            print(student["age"])
-        except KeyError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", student.get("age", "not recorded"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        student = {"name": "Leela", "age": 19}
+        result = student["department"]
+        print("Result:", result)
+
+    except KeyError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: KeyError happens when a dictionary is indexed with a key that is not present.")
+        result = student.get("department", "Not assigned")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

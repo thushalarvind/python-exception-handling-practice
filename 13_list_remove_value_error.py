@@ -1,31 +1,30 @@
 """
-Program: list remove value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Removing a name that is not in a list
+Business purpose: Remove a student from the attendance list.
+Error explained: ValueError happens when list.remove() cannot find the requested value.
+Example input: attendees = ["Ravi", "Mina"], absent_name = "Kavi"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_list_remove_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: list remove value error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Removing a name that is not in a list")
+
     try:
-        colors = ["blue", "green"]
-        try:
-            colors.remove("red")
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        if "red" in colors:
-            colors.remove("red")
-        print("Fix: list =", colors)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        attendees = ["Ravi", "Mina"]
+        absent_name = "Kavi"
+        result = attendees.remove(absent_name)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens when list.remove() cannot find the requested value.")
+        attendees.remove("Mina")
+        result = attendees
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

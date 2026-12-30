@@ -1,36 +1,34 @@
 """
-Program: file exists error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Creating a file that already exists
+Business purpose: Create a report only when it has not been created yet.
+Error explained: FileExistsError happens when exclusive file creation targets an existing file.
+Example input: report_path = "report.txt" (already exists)
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_file_exists_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: file exists error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Creating a file that already exists")
+
     try:
         from pathlib import Path
         from tempfile import TemporaryDirectory
 
-        with TemporaryDirectory() as folder:
-            file_path = Path(folder) / "notes.txt"
-            file_path.touch()
-            try:
-                file_path.mkdir()
-            except FileExistsError:
-                print("Error: a file already uses that path.")
-            folder_path = Path(folder) / "notes-folder"
-            folder_path.mkdir(exist_ok=True)
-            print("Fix: directory ready =", folder_path.is_dir())
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        temporary_folder = TemporaryDirectory()
+        report_path = Path(temporary_folder.name) / "report.txt"
+        report_path.write_text("Existing report", encoding="utf-8")
+        result = report_path.open("x", encoding="utf-8")
+        print("Result:", result)
+
+    except FileExistsError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: FileExistsError happens when exclusive file creation targets an existing file.")
+        result = report_path.read_text(encoding="utf-8")
+        temporary_folder.cleanup()
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

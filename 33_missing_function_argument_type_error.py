@@ -1,31 +1,32 @@
 """
-Program: missing function argument type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Calling a function without a required argument
+Business purpose: Calculate an order total from its price and delivery fee.
+Error explained: TypeError happens when a function call leaves out a required parameter.
+Example input: price = 500, delivery_fee = 40
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_missing_function_argument_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: missing function argument type error')
-    print("Read the error, then compare the correction below.")
-    try:
-        def add(first_number, second_number):
-            return first_number + second_number
+    """Run this one small classroom example."""
+    print("Practice: Calling a function without a required argument")
 
-        try:
-            add(10)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", add(10, 20))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+    try:
+        def order_total(price, delivery_fee):
+            return price + delivery_fee
+
+        price = 500
+        delivery_fee = 40
+        result = order_total(price)
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens when a function call leaves out a required parameter.")
+        result = order_total(price, delivery_fee)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

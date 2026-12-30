@@ -1,31 +1,29 @@
 """
-Program: json decode error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Reading invalid JSON text
+Business purpose: Load a simple student record from JSON.
+Error explained: JSONDecodeError happens when the text is not valid JSON.
+Example input: json_text = "{name: Maya}"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_json_decode_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: json decode error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Reading invalid JSON text")
+
     try:
         import json
+        json_text = "{name: Maya}"
+        result = json.loads(json_text)
+        print("Result:", result)
 
-        try:
-            json.loads("{name: Asha}")
-        except json.JSONDecodeError as error:
-            print("Error:", type(error).__name__, "-", error.msg)
-        student = json.loads('{"name": "Asha"}')
-        print("Fix:", student)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+    except json.JSONDecodeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: JSONDecodeError happens when the text is not valid JSON.")
+        result = json.loads('{"name": "Maya"}')
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

@@ -1,28 +1,29 @@
 """
-Program: subtract string type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Subtracting a discount from a text price
+Business purpose: Calculate the discounted product price.
+Error explained: TypeError happens because subtraction requires numeric values.
+Example input: price_text = "100", discount = 20
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_subtract_string_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: subtract string type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Subtracting a discount from a text price")
+
     try:
-        try:
-            print(10 - "3")
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", 10 - int("3"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        price_text = "100"
+        discount = 20
+        result = price_text - discount
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because subtraction requires numeric values.")
+        result = float(price_text) - discount
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

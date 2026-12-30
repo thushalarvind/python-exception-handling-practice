@@ -1,28 +1,28 @@
 """
-Program: integer value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Converting text to an integer
+Business purpose: Read an employee age from text and convert it to a whole number.
+Error explained: ValueError happens when int() receives text that is not a whole number.
+Example input: age_text = "twenty"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_integer_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: integer value error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Converting text to an integer")
+
     try:
-        try:
-            int("eighteen")
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", int("18"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        age_text = "twenty"
+        result = int(age_text)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens when int() receives text that is not a whole number.")
+        result = int("20")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

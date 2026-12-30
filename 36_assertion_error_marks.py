@@ -1,30 +1,34 @@
 """
-Program: assertion error marks
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Checking that a mark is in range
+Business purpose: Validate a student's mark before saving it.
+Error explained: AssertionError happens when the condition in assert is false.
+Example input: marks = 120
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_assertion_error_marks() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: assertion error marks')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Checking that a mark is in range")
+
     try:
-        marks = -1
-        try:
-            assert marks >= 0, "Marks cannot be negative."
-        except AssertionError as error:
-            print("Error:", type(error).__name__, "-", error)
-        if marks < 0:
-            print("Fix: reject negative marks before saving.")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        marks = 120
+
+        def validate_marks(value):
+            assert 0 <= value <= 100, "Marks must be from 0 to 100"
+            return value
+
+        result = validate_marks(marks)
+        print("Result:", result)
+
+    except AssertionError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: AssertionError happens when the condition in assert is false.")
+        marks = 92
+        result = validate_marks(marks)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

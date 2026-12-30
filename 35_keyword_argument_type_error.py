@@ -1,31 +1,32 @@
 """
-Program: keyword argument type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Using the wrong keyword argument name
+Business purpose: Calculate a price after tax.
+Error explained: TypeError happens when a call uses a keyword the function does not define.
+Example input: amount = 100, tax_percent = 8
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_keyword_argument_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: keyword argument type error')
-    print("Read the error, then compare the correction below.")
-    try:
-        def greet(name):
-            return f"Hello, {name}"
+    """Run this one small classroom example."""
+    print("Practice: Using the wrong keyword argument name")
 
-        try:
-            greet(student="Asha")
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", greet(name="Asha"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+    try:
+        def price_after_tax(amount, tax_percent):
+            return amount + amount * tax_percent / 100
+
+        amount = 100
+        tax_percent = 8
+        result = price_after_tax(amount=amount, tax_rate=tax_percent)
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens when a call uses a keyword the function does not define.")
+        result = price_after_tax(amount=amount, tax_percent=tax_percent)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

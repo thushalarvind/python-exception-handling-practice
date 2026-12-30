@@ -1,29 +1,29 @@
 """
-Program: float list index type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Using a decimal list position
+Business purpose: Read a mark from a list of marks.
+Error explained: TypeError happens because list indexes must be integers or slices.
+Example input: marks = [80, 90, 95], position = 1.5
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_float_list_index_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: float list index type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Using a decimal list position")
+
     try:
-        items = ["pen", "book"]
-        try:
-            print(items[1.0])
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", items[1])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        marks = [80, 90, 95]
+        position = 1.5
+        result = marks[position]
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because list indexes must be integers or slices.")
+        result = marks[1]
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

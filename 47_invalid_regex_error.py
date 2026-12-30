@@ -1,31 +1,29 @@
 """
-Program: invalid regex error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Compiling an invalid search pattern
+Business purpose: Build a pattern to find a student ID.
+Error explained: re.error happens when a regular expression pattern is malformed.
+Example input: pattern_text = "["
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_invalid_regex_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: invalid regex error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Compiling an invalid search pattern")
+
     try:
         import re
+        pattern_text = "["
+        result = re.compile(pattern_text)
+        print("Result:", result)
 
-        try:
-            re.compile("[")
-        except re.error as error:
-            print("Error:", type(error).__name__, "-", error.msg)
-        pattern = re.compile(r"[A-Z]+")
-        print("Fix: matches ABC =", bool(pattern.fullmatch("ABC")))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+    except re.error as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: re.error happens when a regular expression pattern is malformed.")
+        result = re.compile(r"[A-Z]{2}[0-9]{3}")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

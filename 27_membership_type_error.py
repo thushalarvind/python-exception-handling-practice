@@ -1,28 +1,30 @@
 """
-Program: membership type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Checking membership in a number
+Business purpose: Check whether a course code appears in the enrollment list.
+Error explained: TypeError happens because the in operator needs a collection on its right side.
+Example input: course_code = "CS101", enrolled = 3
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_membership_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: membership type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Checking membership in a number")
+
     try:
-        try:
-            print("a" in 3)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", "a" in "cat")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        course_code = "CS101"
+        enrolled = 3
+        result = course_code in enrolled
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because the in operator needs a collection on its right side.")
+        enrolled = ["CS101", "DB101"]
+        result = course_code in enrolled
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

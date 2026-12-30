@@ -1,28 +1,33 @@
 """
-Program: permission error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Checking permission before saving
+Business purpose: Allow only an editor to save a student report.
+Error explained: PermissionError happens when a user or process is not allowed to perform an operation.
+Example input: user_role = "viewer"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_permission_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: permission error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Checking permission before saving")
+
     try:
-        try:
-            raise PermissionError("Practice-only: access denied.")
-        except PermissionError as error:
-            print("Error:", type(error).__name__, "-", error)
-            print("Fix: request permission or choose an allowed path.")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        def save_report(role):
+            if role != "editor":
+                raise PermissionError("Only an editor can save this report.")
+            return "Report saved"
+
+        user_role = "viewer"
+        result = save_report(user_role)
+        print("Result:", result)
+
+    except PermissionError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: PermissionError happens when a user or process is not allowed to perform an operation.")
+        result = save_report("editor")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

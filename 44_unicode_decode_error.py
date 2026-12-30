@@ -1,29 +1,28 @@
 """
-Program: unicode decode error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Decoding bytes with the wrong encoding
+Business purpose: Read student names from bytes that contain UTF-8 text.
+Error explained: UnicodeDecodeError happens when bytes cannot be decoded with the selected encoding.
+Example input: name_bytes = b'\xff'
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_unicode_decode_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: unicode decode error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Decoding bytes with the wrong encoding")
+
     try:
-        invalid_bytes = bytes([255])
-        try:
-            invalid_bytes.decode("utf-8")
-        except UnicodeDecodeError as error:
-            print("Error:", type(error).__name__, "-", error.reason)
-        print("Fix:", invalid_bytes.decode("utf-8", errors="replace"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        name_bytes = b'\xff'
+        result = name_bytes.decode("utf-8")
+        print("Result:", result)
+
+    except UnicodeDecodeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: UnicodeDecodeError happens when bytes cannot be decoded with the selected encoding.")
+        result = "Maya".encode("utf-8").decode("utf-8")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

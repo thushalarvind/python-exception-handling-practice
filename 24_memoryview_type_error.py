@@ -1,30 +1,31 @@
 """
-Program: memoryview type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Writing text into a memory view
+Business purpose: Update one byte in an editable data buffer.
+Error explained: TypeError happens because a memory view over bytes expects an integer byte value.
+Example input: buffer = bytearray(b"CAT"), new_letter = "D"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_memoryview_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: memoryview type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Writing text into a memory view")
+
     try:
-        view = memoryview(bytearray(1))
-        try:
-            view[0] = "A"
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        view[0] = 65
-        print("Fix: byte =", view[0])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        buffer = bytearray(b"CAT")
+        view = memoryview(buffer)
+        new_letter = "D"
+        result = view[0] = new_letter
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because a memory view over bytes expects an integer byte value.")
+        view[0] = ord(new_letter)
+        result = buffer.decode()
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

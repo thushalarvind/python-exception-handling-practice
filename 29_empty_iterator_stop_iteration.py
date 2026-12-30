@@ -1,28 +1,28 @@
 """
-Program: empty iterator stop iteration
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Reading from an empty iterator
+Business purpose: Get the next ticket number from a queue.
+Error explained: StopIteration happens when next() is called after an iterator has no values.
+Example input: ticket_queue = []
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_empty_iterator_stop_iteration() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: empty iterator stop iteration')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Reading from an empty iterator")
+
     try:
-        try:
-            next(iter([]))
-        except StopIteration:
-            print("Error: iterator has no next item.")
-        print("Fix:", next(iter([]), "nothing here"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        ticket_queue = []
+        result = next(iter(ticket_queue))
+        print("Result:", result)
+
+    except StopIteration as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: StopIteration happens when next() is called after an iterator has no values.")
+        result = next(iter(ticket_queue), "No tickets")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

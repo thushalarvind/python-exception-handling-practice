@@ -1,29 +1,28 @@
 """
-Program: unicode encode error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Encoding a name with ASCII
+Business purpose: Prepare a student's name for a text export.
+Error explained: UnicodeEncodeError happens when the chosen encoding cannot represent a character.
+Example input: student_name = chr(233)
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_unicode_encode_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: unicode encode error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Encoding a name with ASCII")
+
     try:
-        text = "வணக்கம்"
-        try:
-            text.encode("ascii")
-        except UnicodeEncodeError as error:
-            print("Error:", type(error).__name__, "-", error.encoding)
-        print("Fix:", text.encode("utf-8").decode("utf-8"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        student_name = chr(233)
+        result = student_name.encode("ascii")
+        print("Result:", result)
+
+    except UnicodeEncodeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: UnicodeEncodeError happens when the chosen encoding cannot represent a character.")
+        result = student_name.encode("utf-8")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

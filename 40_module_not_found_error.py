@@ -1,29 +1,29 @@
 """
-Program: module not found error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Importing a module that is not installed
+Business purpose: Load a module needed to format a report.
+Error explained: ModuleNotFoundError happens when Python cannot locate the requested module.
+Example input: module_name = "school_reports_missing"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_module_not_found_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: module not found error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Importing a module that is not installed")
+
     try:
-        try:
-            import package_that_does_not_exist
-        except ModuleNotFoundError as error:
-            print("Error:", type(error).__name__, "-", error.name)
-        import math
-        print("Fix: sqrt(9) =", math.sqrt(9))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        import importlib
+        module_name = "school_reports_missing"
+        result = importlib.import_module(module_name)
+        print("Result:", result)
+
+    except ModuleNotFoundError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ModuleNotFoundError happens when Python cannot locate the requested module.")
+        result = importlib.import_module("math").sqrt(81)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

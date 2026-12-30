@@ -1,28 +1,28 @@
 """
-Program: float value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Converting text to a decimal number
+Business purpose: Convert a product price entered as text into a decimal number.
+Error explained: ValueError happens when float() receives text that is not a valid number.
+Example input: price_text = "ten rupees"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_float_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: float value error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Converting text to a decimal number")
+
     try:
-        try:
-            float("twenty")
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", float("20.50"))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        price_text = "ten rupees"
+        result = float(price_text)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens when float() receives text that is not a valid number.")
+        result = float("10.50")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

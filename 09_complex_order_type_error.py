@@ -1,29 +1,28 @@
 """
-Program: complex order type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Comparing complex values
+Business purpose: Compare measurement values before choosing the larger one.
+Error explained: TypeError happens because complex numbers do not have a natural greater-than order.
+Example input: measurement = 2 + 1j
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_complex_order_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: complex order type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Comparing complex values")
+
     try:
-        left, right = 3 + 2j, 4 + 1j
-        try:
-            print(left < right)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix: real-part comparison =", left.real < right.real)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        measurement = 2 + 1j
+        result = measurement > 1
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because complex numbers do not have a natural greater-than order.")
+        result = abs(measurement) > 1
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

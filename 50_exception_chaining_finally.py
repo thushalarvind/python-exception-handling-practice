@@ -1,36 +1,35 @@
 """
-Program: exception chaining finally
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Preserving the cause of a conversion error
+Business purpose: Convert an age and explain the original input problem.
+Error explained: Exception chaining keeps the original exception available as the cause of a clearer error.
+Example input: age_text = "many"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_exception_chaining_finally() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: exception chaining finally')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Preserving the cause of a conversion error")
+
     try:
         def parse_age(age_text):
             try:
                 return int(age_text)
             except ValueError as original_error:
-                raise ValueError("Age must use digits.") from original_error
+                raise ValueError("Age must contain digits.") from original_error
 
-        try:
-            parse_age("many")
-        except ValueError as error:
-            print("Handled:", error)
-            print("Original cause:", type(error.__cause__).__name__)
-        finally:
-            print("Conversion attempt finished.")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        age_text = "many"
+        result = parse_age(age_text)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: Exception chaining keeps the original exception available as the cause of a clearer error.")
+        print("Original cause:", type(error.__cause__).__name__)
+        result = parse_age("18")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

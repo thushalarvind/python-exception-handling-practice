@@ -1,28 +1,29 @@
 """
-Program: add string integer type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Adding a text number and an integer
+Business purpose: Add a new order quantity to the current stock.
+Error explained: TypeError happens because Python cannot add a string and an integer as numbers.
+Example input: stock_text = "10", new_items = 5
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_add_string_integer_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: add string integer type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Adding a text number and an integer")
+
     try:
-        try:
-            print("10" + 12)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", int("10") + 12)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        stock_text = "10"
+        new_items = 5
+        result = stock_text + new_items
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because Python cannot add a string and an integer as numbers.")
+        result = int(stock_text) + new_items
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

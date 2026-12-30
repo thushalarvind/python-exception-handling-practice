@@ -1,37 +1,35 @@
 """
-Program: recursion error base case
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Adding a base case to recursion
+Business purpose: Count down before a report is printed.
+Error explained: RecursionError happens when a function keeps calling itself without reaching a stopping condition.
+Example input: start = 3
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_recursion_error_base_case() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: recursion error base case')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Adding a base case to recursion")
+
     try:
-        def repeat_forever():
-            return repeat_forever()
+        def count_down(number):
+            return count_down(number - 1)
 
-        try:
-            repeat_forever()
-        except RecursionError:
-            print("Error: recursion reached Python's call limit.")
+        start = 3
+        result = count_down(start)
+        print("Result:", result)
 
-        def countdown(number):
-            if number == 0:
-                return "done"
-            return countdown(number - 1)
+    except RecursionError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: RecursionError happens when a function keeps calling itself without reaching a stopping condition.")
+        def safe_count_down(number):
+            if number <= 0:
+                return "Done"
+            return safe_count_down(number - 1)
+        result = safe_count_down(start)
+        print("Corrected result:", result)
 
-        print("Fix:", countdown(3))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

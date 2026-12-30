@@ -1,29 +1,30 @@
 """
-Program: zero division error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Dividing a total by a quantity
+Business purpose: Find the average cost per item.
+Error explained: ZeroDivisionError happens when a number is divided by zero.
+Example input: total_cost = 120, item_count = 0
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_zero_division_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: zero division error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Dividing a total by a quantity")
+
     try:
-        numerator, divisor = 24, 0
-        try:
-            print(numerator / divisor)
-        except ZeroDivisionError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", numerator / 4)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        total_cost = 120
+        item_count = 0
+        result = total_cost / item_count
+        print("Result:", result)
+
+    except ZeroDivisionError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ZeroDivisionError happens when a number is divided by zero.")
+        item_count = 4
+        result = total_cost / item_count
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

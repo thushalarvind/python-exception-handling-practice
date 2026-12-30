@@ -1,30 +1,29 @@
 """
-Program: syntax error compile
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Finding a syntax error in a code string
+Business purpose: Check a short rule before running a calculation.
+Error explained: SyntaxError happens when Python code does not follow Python grammar.
+Example input: source = "if score > 50 print('Pass')"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_syntax_error_compile() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: syntax error compile')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Finding a syntax error in a code string")
+
     try:
-        bad_source = "if True print('hello')"
-        try:
-            compile(bad_source, "practice.py", "exec")
-        except SyntaxError as error:
-            print("Error:", type(error).__name__, "-", error.msg)
-        compile("if True: print('hello')", "practice.py", "exec")
-        print("Fix: syntax is valid.")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        source = "if score > 50 print('Pass')"
+        result = compile(source, "<practice>", "exec")
+        print("Result:", result)
+
+    except SyntaxError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: SyntaxError happens when Python code does not follow Python grammar.")
+        source = "if score > 50:\n    print('Pass')"
+        result = compile(source, "<practice>", "exec")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

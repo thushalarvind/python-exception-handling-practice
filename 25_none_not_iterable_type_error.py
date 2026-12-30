@@ -1,31 +1,29 @@
 """
-Program: none not iterable type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Looping over a missing course list
+Business purpose: Display the courses selected by a student.
+Error explained: TypeError happens because None is not an iterable value.
+Example input: courses = None
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_none_not_iterable_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: none not iterable type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Looping over a missing course list")
+
     try:
-        try:
-            for item in None:
-                print(item)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        for item in []:
-            print(item)
-        print("Fix: handle None as an empty result.")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        courses = None
+        result = list(courses)
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because None is not an iterable value.")
+        courses = ["Python", "SQL"]
+        result = list(courses)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

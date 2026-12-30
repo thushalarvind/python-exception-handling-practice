@@ -1,29 +1,28 @@
 """
-Program: set index type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Trying to read a set by index
+Business purpose: Choose the first department alphabetically.
+Error explained: TypeError happens because sets do not support numeric indexes.
+Example input: departments = {"Sales", "Accounts", "Support"}
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_set_index_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: set index type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Trying to read a set by index")
+
     try:
-        numbers = {10, 20, 30}
-        try:
-            print(numbers[0])
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix: smallest =", sorted(numbers)[0])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        departments = {"Sales", "Accounts", "Support"}
+        result = departments[0]
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because sets do not support numeric indexes.")
+        result = sorted(departments)[0]
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

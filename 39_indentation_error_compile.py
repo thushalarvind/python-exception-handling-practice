@@ -1,30 +1,29 @@
 """
-Program: indentation error compile
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Finding an indentation error
+Business purpose: Check that a small function is indented correctly.
+Error explained: IndentationError happens when a code block is not indented where Python expects it.
+Example input: source = "def greet():\nprint('Hello')"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_indentation_error_compile() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: indentation error compile')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Finding an indentation error")
+
     try:
-        bad_source = "def greet():\nprint('hello')"
-        try:
-            compile(bad_source, "practice.py", "exec")
-        except IndentationError as error:
-            print("Error:", type(error).__name__, "-", error.msg)
-        compile("def greet():\n    print('hello')", "practice.py", "exec")
-        print("Fix: function body is indented.")
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        source = "def greet():\nprint('Hello')"
+        result = compile(source, "<practice>", "exec")
+        print("Result:", result)
+
+    except IndentationError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: IndentationError happens when a code block is not indented where Python expects it.")
+        source = "def greet():\n    print('Hello')"
+        result = compile(source, "<practice>", "exec")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

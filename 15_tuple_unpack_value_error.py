@@ -1,29 +1,29 @@
 """
-Program: tuple unpack value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Unpacking the wrong number of values
+Business purpose: Assign a student's name, age, and course from a record.
+Error explained: ValueError happens when the number of variables does not match the tuple values.
+Example input: record = ("Nila", 20, "Biology")
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_tuple_unpack_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: tuple unpack value error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Unpacking the wrong number of values")
+
     try:
-        try:
-            first, second = (10, 20, 30)
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        first, second, third = (10, 20, 30)
-        print("Fix:", first, second, third)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        record = ("Nila", 20, "Biology")
+        result = student_name, age = record
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens when the number of variables does not match the tuple values.")
+        student_name, age, course = record
+        result = f"{student_name}, {age}, {course}"
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

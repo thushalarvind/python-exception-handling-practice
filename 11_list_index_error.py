@@ -1,29 +1,29 @@
 """
-Program: list index error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Reading a missing list position
+Business purpose: Read a student's name from a class list.
+Error explained: IndexError happens when a list position is outside the available range.
+Example input: students = ["Asha", "Bala", "Chen"]; wanted_index = 4
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_list_index_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: list index error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Reading a missing list position")
+
     try:
-        names = ["Asha", "Ravi"]
-        try:
-            print(names[2])
-        except IndexError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", names[1])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        students = ["Asha", "Bala", "Chen"]
+        wanted_index = 4
+        result = students[wanted_index]
+        print("Result:", result)
+
+    except IndexError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: IndexError happens when a list position is outside the available range.")
+        result = students[2]
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

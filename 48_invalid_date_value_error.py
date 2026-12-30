@@ -1,31 +1,29 @@
 """
-Program: invalid date value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Converting invalid date text
+Business purpose: Read a student's enrollment date.
+Error explained: ValueError happens when the date text is not a real calendar date.
+Example input: date_text = "2026-02-30"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_invalid_date_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: invalid date value error')
-    print("Read the error, then compare the correction below.")
-    try:
-        from datetime import datetime
+    """Run this one small classroom example."""
+    print("Practice: Converting invalid date text")
 
-        try:
-            datetime.strptime("31-02-2025", "%d-%m-%Y")
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        date_value = datetime.strptime("28-02-2025", "%d-%m-%Y")
-        print("Fix:", date_value.date())
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+    try:
+        from datetime import date
+        date_text = "2026-02-30"
+        result = date.fromisoformat(date_text)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens when the date text is not a real calendar date.")
+        result = date.fromisoformat("2026-02-28")
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

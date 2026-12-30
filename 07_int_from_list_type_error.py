@@ -1,29 +1,28 @@
 """
-Program: int from list type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Converting a list directly to an integer
+Business purpose: Read a student ID from a one-item list.
+Error explained: TypeError happens because int() does not convert a list directly.
+Example input: student_ids = ["204"]
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_int_from_list_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: int from list type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Converting a list directly to an integer")
+
     try:
-        values = ["10"]
-        try:
-            int(values)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", int(values[0]))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        student_ids = ["204"]
+        result = int(student_ids)
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because int() does not convert a list directly.")
+        result = int(student_ids[0])
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

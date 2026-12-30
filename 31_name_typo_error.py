@@ -1,29 +1,28 @@
 """
-Program: name typo error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Using a misspelled variable name
+Business purpose: Print the total marks recorded for a student.
+Error explained: NameError happens when Python cannot find the requested variable.
+Example input: total_marks = 96
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_name_typo_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: name typo error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Using a misspelled variable name")
+
     try:
-        try:
-            print(student_nam)
-        except NameError as error:
-            print("Error:", type(error).__name__, "-", error)
-        student_name = "Asha"
-        print("Fix:", student_name)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        total_marks = 96
+        result = total_makrs
+        print("Result:", result)
+
+    except NameError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: NameError happens when Python cannot find the requested variable.")
+        result = total_marks
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

@@ -1,28 +1,28 @@
 """
-Program: byte range value error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Creating a byte with an invalid value
+Business purpose: Store character codes in a byte sequence.
+Error explained: ValueError happens because each byte must be between 0 and 255.
+Example input: code_points = [72, 300]
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_byte_range_value_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: byte range value error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Creating a byte with an invalid value")
+
     try:
-        try:
-            bytes([300])
-        except ValueError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", bytes([255]))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        code_points = [72, 300]
+        result = bytes(code_points)
+        print("Result:", result)
+
+    except ValueError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: ValueError happens because each byte must be between 0 and 255.")
+        result = bytes([72, 255])
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

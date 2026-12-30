@@ -1,29 +1,29 @@
 """
-Program: bytes index error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Reading beyond a bytes value
+Business purpose: Read a character code from a short message.
+Error explained: IndexError happens when the requested byte position is outside the bytes value.
+Example input: message = b"CAT", position = 3
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_bytes_index_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: bytes index error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Reading beyond a bytes value")
+
     try:
-        data = b"OK"
-        try:
-            print(data[2])
-        except IndexError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix: second byte =", data[1])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        message = b"CAT"
+        position = 3
+        result = message[position]
+        print("Result:", result)
+
+    except IndexError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: IndexError happens when the requested byte position is outside the bytes value.")
+        result = message[2]
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

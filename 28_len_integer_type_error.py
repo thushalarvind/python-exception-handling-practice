@@ -1,28 +1,28 @@
 """
-Program: len integer type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Finding the length of an integer
+Business purpose: Count the digits in an employee ID.
+Error explained: TypeError happens because len() expects a sized collection, not an integer.
+Example input: employee_id = 12345
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_len_integer_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: len integer type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Finding the length of an integer")
+
     try:
-        try:
-            len(7)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix: digit count =", len(str(7)))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        employee_id = 12345
+        result = len(employee_id)
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because len() expects a sized collection, not an integer.")
+        result = len(str(employee_id))
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

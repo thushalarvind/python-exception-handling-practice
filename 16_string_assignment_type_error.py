@@ -1,30 +1,30 @@
 """
-Program: string assignment type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Changing one character in a string
+Business purpose: Correct the first letter in a product code.
+Error explained: TypeError happens because strings are immutable and cannot be changed by index.
+Example input: product_code = "x123"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_string_assignment_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: string assignment type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Changing one character in a string")
+
     try:
-        word = "cat"
-        try:
-            word[0] = "b"
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        word = "b" + word[1:]
-        print("Fix:", word)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        product_code = "x123"
+        result = product_code[0] = "P"
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because strings are immutable and cannot be changed by index.")
+        code_parts = list(product_code)
+        code_parts[0] = "P"
+        result = "".join(code_parts)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

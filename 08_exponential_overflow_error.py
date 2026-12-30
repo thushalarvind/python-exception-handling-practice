@@ -1,29 +1,29 @@
 """
-Program: exponential overflow error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Calculating a very large exponential
+Business purpose: Calculate growth for a small business forecast.
+Error explained: OverflowError happens when an exponential result is too large to represent.
+Example input: growth_rate = 1000
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_exponential_overflow_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: exponential overflow error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Calculating a very large exponential")
+
     try:
         import math
-        try:
-            math.exp(1000)
-        except OverflowError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix: exp(5) =", round(math.exp(5), 2))
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        growth_rate = 1000
+        result = math.exp(growth_rate)
+        print("Result:", result)
+
+    except OverflowError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: OverflowError happens when an exponential result is too large to represent.")
+        result = math.exp(5)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

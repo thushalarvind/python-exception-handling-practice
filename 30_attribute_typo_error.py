@@ -1,30 +1,28 @@
 """
-Program: attribute typo error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Calling a misspelled string method
+Business purpose: Make a student's name uppercase for a report.
+Error explained: AttributeError happens because the requested method name does not exist.
+Example input: student_name = "Anu"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_attribute_typo_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: attribute typo error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Calling a misspelled string method")
+
     try:
-        names = []
-        try:
-            names.apend("Ravi")
-        except AttributeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        names.append("Ravi")
-        print("Fix:", names)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        student_name = "Anu"
+        result = student_name.uppercase()
+        print("Result:", result)
+
+    except AttributeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: AttributeError happens because the requested method name does not exist.")
+        result = student_name.upper()
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

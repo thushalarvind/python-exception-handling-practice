@@ -1,35 +1,37 @@
 """
-Program: unbound local error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Reading a local value before assigning it
+Business purpose: Choose the next employee status from the current status.
+Error explained: UnboundLocalError happens when a function reads a local variable before assigning it.
+Example input: current_status = "pending"
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_unbound_local_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: unbound local error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Reading a local value before assigning it")
+
     try:
-        message = "outside"
+        current_status = "pending"
 
-        def show_local_message():
-            try:
-                print(message)
-                message = "inside"
-            except UnboundLocalError as error:
-                print("Error:", type(error).__name__, "- local message is read before assignment.")
-                message = "inside"
-                print("Correction:", message)
+        def next_status():
+            if current_status == "pending":
+                current_status = "approved"
+            return current_status
+        result = next_status()
+        print("Result:", result)
 
-        show_local_message()
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+    except UnboundLocalError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: UnboundLocalError happens when a function reads a local variable before assigning it.")
+        def corrected_next_status(status):
+            if status == "pending":
+                return "approved"
+            return status
+        result = corrected_next_status(current_status)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

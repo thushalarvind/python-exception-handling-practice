@@ -1,30 +1,29 @@
 """
-Program: boolean not iterable type error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Looping over a boolean value
+Business purpose: Display permission flags for a user.
+Error explained: TypeError happens because True or False is one value, not a collection.
+Example input: permissions = True
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_boolean_not_iterable_type_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: boolean not iterable type error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Looping over a boolean value")
+
     try:
-        try:
-            for item in True:
-                print(item)
-        except TypeError as error:
-            print("Error:", type(error).__name__, "-", error)
-        for item in [True]:
-            print("Fix: list item =", item)
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        permissions = True
+        result = list(permissions)
+        print("Result:", result)
+
+    except TypeError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: TypeError happens because True or False is one value, not a collection.")
+        permissions = [True]
+        result = list(permissions)
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 

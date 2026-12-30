@@ -1,29 +1,29 @@
 """
-Program: range index error
-Learning objective: observe the exception and understand its correction.
-Each file is an independent practice example.
+Program: Reading beyond a range
+Business purpose: Read a day number from a five-day work week.
+Error explained: IndexError happens when the requested range position does not exist.
+Example input: work_days = range(5), position = 5
 """
 
-# Run this file directly to see its example input and output.
-# The inner handler catches the specific error being studied.
-# The outer handler is a final safety net for this classroom demo.
-
 def demonstrate_range_index_error() -> None:
-    """Demonstrate the named exception and its correction."""
-    print("=" * 68)
-    print('Practice example: range index error')
-    print("Read the error, then compare the correction below.")
+    """Run this one small classroom example."""
+    print("Practice: Reading beyond a range")
+
     try:
-        values = range(3)
-        try:
-            print(values[3])
-        except IndexError as error:
-            print("Error:", type(error).__name__, "-", error)
-        print("Fix:", values[2])
-    except Exception as error:
-        print(f"Unexpected error: {type(error).__name__}: {error}")
+        work_days = range(5)
+        position = 5
+        result = work_days[position]
+        print("Result:", result)
+
+    except IndexError as error:
+        print(f"Error: {type(error).__name__}: {error}")
+        print("Correction idea: IndexError happens when the requested range position does not exist.")
+        result = work_days[4]
+        print("Corrected result:", result)
+
     else:
-        print("The example completed without an unhandled exception.")
+        print("Operation completed without an error.")
+
     finally:
         print("Program execution completed.")
 
