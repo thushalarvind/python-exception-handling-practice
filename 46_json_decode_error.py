@@ -1,32 +1,25 @@
-"""
-Program: Reading invalid JSON text
-Business purpose: Load a simple student record from JSON.
-Error explained: JSONDecodeError happens when the text is not valid JSON.
-Example input: json_text = "{name: Maya}"
-"""
+# Business Purpose: Load a simple student record from JSON.
+# Error Explained: JSONDecodeError happens when the text is not valid JSON.
+# Example Input: json_text = "{name: Maya}"
 
-def demonstrate_json_decode_error() -> None:
-    """Run this one small classroom example."""
-    print("Practice: Reading invalid JSON text")
+try:
+    import json
+    json_text = "{name: Maya}"
+    result = json.loads(json_text)
+    print("Result:", result)
 
-    try:
-        import json
-        json_text = "{name: Maya}"
-        result = json.loads(json_text)
-        print("Result:", result)
+except json.JSONDecodeError as error:
+    print(f"Error: {type(error).__name__}: {error}")
+    result = json.loads('{"name": "Maya"}')
+    print("Corrected result:", result)
 
-    except json.JSONDecodeError as error:
-        print(f"Error: {type(error).__name__}: {error}")
-        print("Correction idea: JSONDecodeError happens when the text is not valid JSON.")
-        result = json.loads('{"name": "Maya"}')
-        print("Corrected result:", result)
+else:
+    print("Operation completed without an error.")
 
-    else:
-        print("Operation completed without an error.")
+finally:
+    print("Program execution completed.")
 
-    finally:
-        print("Program execution completed.")
-
-
-if __name__ == "__main__":
-    demonstrate_json_decode_error()
+# Expected Output:
+# Error: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+# Corrected result: {'name': 'Maya'}
+# Program execution completed.

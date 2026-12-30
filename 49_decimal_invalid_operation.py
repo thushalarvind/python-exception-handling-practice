@@ -1,32 +1,25 @@
-"""
-Program: Converting invalid text to a decimal
-Business purpose: Read a payment amount accurately for a fee receipt.
-Error explained: InvalidOperation happens when Decimal cannot parse the supplied text.
-Example input: amount_text = "twelve"
-"""
+# Business Purpose: Read a payment amount accurately for a fee receipt.
+# Error Explained: InvalidOperation happens when Decimal cannot parse the supplied text.
+# Example Input: amount_text = "twelve"
 
-def demonstrate_decimal_invalid_operation() -> None:
-    """Run this one small classroom example."""
-    print("Practice: Converting invalid text to a decimal")
+try:
+    from decimal import Decimal, InvalidOperation
+    amount_text = "twelve"
+    result = Decimal(amount_text)
+    print("Result:", result)
 
-    try:
-        from decimal import Decimal, InvalidOperation
-        amount_text = "twelve"
-        result = Decimal(amount_text)
-        print("Result:", result)
+except InvalidOperation as error:
+    print(f"Error: {type(error).__name__}: {error}")
+    result = Decimal("12.00")
+    print("Corrected result:", result)
 
-    except InvalidOperation as error:
-        print(f"Error: {type(error).__name__}: {error}")
-        print("Correction idea: InvalidOperation happens when Decimal cannot parse the supplied text.")
-        result = Decimal("12.00")
-        print("Corrected result:", result)
+else:
+    print("Operation completed without an error.")
 
-    else:
-        print("Operation completed without an error.")
+finally:
+    print("Program execution completed.")
 
-    finally:
-        print("Program execution completed.")
-
-
-if __name__ == "__main__":
-    demonstrate_decimal_invalid_operation()
+# Expected Output:
+# Error: InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+# Corrected result: 12.00
+# Program execution completed.

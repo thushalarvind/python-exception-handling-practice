@@ -1,32 +1,27 @@
-"""
-Program: Finding an indentation error
-Business purpose: Check that a small function is indented correctly.
-Error explained: IndentationError happens when a code block is not indented where Python expects it.
-Example input: source = "def greet():\nprint('Hello')"
-"""
+# Business Purpose: Check that a small function is indented correctly.
+# Error Explained: IndentationError happens when a code block is not indented where Python expects it.
+# Example Input: source = "def greet():\nprint('Hello')"
 
-def demonstrate_indentation_error_compile() -> None:
-    """Run this one small classroom example."""
-    print("Practice: Finding an indentation error")
+try:
+    source = "def greet():\nprint('Hello')"
+    compile(source, "<practice>", "exec")
+    result = "Corrected code is valid."
+    print("Result:", result)
 
-    try:
-        source = "def greet():\nprint('Hello')"
-        result = compile(source, "<practice>", "exec")
-        print("Result:", result)
+except IndentationError as error:
+    print(f"Error: {type(error).__name__}: {error}")
+    source = "def greet():\n    print('Hello')"
+    compile(source, "<practice>", "exec")
+    result = "Corrected code is valid."
+    print("Corrected result:", result)
 
-    except IndentationError as error:
-        print(f"Error: {type(error).__name__}: {error}")
-        print("Correction idea: IndentationError happens when a code block is not indented where Python expects it.")
-        source = "def greet():\n    print('Hello')"
-        result = compile(source, "<practice>", "exec")
-        print("Corrected result:", result)
+else:
+    print("Operation completed without an error.")
 
-    else:
-        print("Operation completed without an error.")
+finally:
+    print("Program execution completed.")
 
-    finally:
-        print("Program execution completed.")
-
-
-if __name__ == "__main__":
-    demonstrate_indentation_error_compile()
+# Expected Output:
+# Error: IndentationError: expected an indented block after function definition on line 1 (<practice>, line 2)
+# Corrected result: Corrected code is valid.
+# Program execution completed.

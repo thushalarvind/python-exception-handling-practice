@@ -1,32 +1,25 @@
-"""
-Program: Looping over a boolean value
-Business purpose: Display permission flags for a user.
-Error explained: TypeError happens because True or False is one value, not a collection.
-Example input: permissions = True
-"""
+# Business Purpose: Display permission flags for a user.
+# Error Explained: TypeError happens because True or False is one value, not a collection.
+# Example Input: permissions = True
 
-def demonstrate_boolean_not_iterable_type_error() -> None:
-    """Run this one small classroom example."""
-    print("Practice: Looping over a boolean value")
+try:
+    permissions = True
+    result = list(permissions)
+    print("Result:", result)
 
-    try:
-        permissions = True
-        result = list(permissions)
-        print("Result:", result)
+except TypeError as error:
+    print(f"Error: {type(error).__name__}: {error}")
+    permissions = [True]
+    result = list(permissions)
+    print("Corrected result:", result)
 
-    except TypeError as error:
-        print(f"Error: {type(error).__name__}: {error}")
-        print("Correction idea: TypeError happens because True or False is one value, not a collection.")
-        permissions = [True]
-        result = list(permissions)
-        print("Corrected result:", result)
+else:
+    print("Operation completed without an error.")
 
-    else:
-        print("Operation completed without an error.")
+finally:
+    print("Program execution completed.")
 
-    finally:
-        print("Program execution completed.")
-
-
-if __name__ == "__main__":
-    demonstrate_boolean_not_iterable_type_error()
+# Expected Output:
+# Error: TypeError: 'bool' object is not iterable
+# Corrected result: [True]
+# Program execution completed.

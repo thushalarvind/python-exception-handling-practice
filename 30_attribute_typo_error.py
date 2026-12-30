@@ -1,31 +1,24 @@
-"""
-Program: Calling a misspelled string method
-Business purpose: Make a student's name uppercase for a report.
-Error explained: AttributeError happens because the requested method name does not exist.
-Example input: student_name = "Anu"
-"""
+# Business Purpose: Make a student's name uppercase for a report.
+# Error Explained: AttributeError happens because the requested method name does not exist.
+# Example Input: student_name = "Anu"
 
-def demonstrate_attribute_typo_error() -> None:
-    """Run this one small classroom example."""
-    print("Practice: Calling a misspelled string method")
+try:
+    student_name = "Anu"
+    result = student_name.uppercase()
+    print("Result:", result)
 
-    try:
-        student_name = "Anu"
-        result = student_name.uppercase()
-        print("Result:", result)
+except AttributeError as error:
+    print(f"Error: {type(error).__name__}: {error}")
+    result = student_name.upper()
+    print("Corrected result:", result)
 
-    except AttributeError as error:
-        print(f"Error: {type(error).__name__}: {error}")
-        print("Correction idea: AttributeError happens because the requested method name does not exist.")
-        result = student_name.upper()
-        print("Corrected result:", result)
+else:
+    print("Operation completed without an error.")
 
-    else:
-        print("Operation completed without an error.")
+finally:
+    print("Program execution completed.")
 
-    finally:
-        print("Program execution completed.")
-
-
-if __name__ == "__main__":
-    demonstrate_attribute_typo_error()
+# Expected Output:
+# Error: AttributeError: 'str' object has no attribute 'uppercase'
+# Corrected result: ANU
+# Program execution completed.
